@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Samarqand Hub</title>
+<meta name="claude:search" content="Samarqand shahri uchun ko’p tilli (o’zbek, turk, ingliz, rus, koreys) kundalik ma’lumotlar sahifasi: ob-havo, valyuta kursi, namoz vaqtlari, shahar xabarlari, avtobus yo’nalishlari va kommunal to’lovlar. Namunaviy ma’lumotli maket.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f1ea;--card:#fff;--tx:#1c2430;--mut:#6b7482;--ac:#0e7c86;--ac2:#e3f3f4;--bd:#e2ded3;--warn:#b4531a;--warnbg:#fbeee3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12171d;--card:#1b222b;--tx:#e8ecf1;--mut:#97a1ae;--ac:#4cc3cd;--ac2:#17353a;--bd:#2b3440;--warn:#f0a36b;--warnbg:#3a2a1e}}
+:root[data-theme="dark"]{--bg:#12171d;--card:#1b222b;--tx:#e8ecf1;--mut:#97a1ae;--ac:#4cc3cd;--ac2:#17353a;--bd:#2b3440;--warn:#f0a36b;--warnbg:#3a2a1e}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.45}
+.w{max-width:960px;margin:0 auto;padding:16px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+h1{font-size:1.5rem;margin:0}
+.sub{color:var(--mut);font-size:.9rem;margin:2px 0 0}
+.langs{display:flex;gap:6px;flex-wrap:wrap}
+.lg{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:6px 11px;font-weight:600;font-size:.85rem;cursor:pointer}
+.lg[aria-pressed="true"]{background:var(--ac);color:#fff;border-color:var(--ac)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px}
+.c h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:0 0 8px}
+.big{font-size:2rem;font-weight:700}
+.row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--bd);font-size:.95rem}
+.row:last-child{border:0}
+.tag{background:var(--ac2);color:var(--ac);border-radius:6px;padding:1px 8px;font-weight:600;font-size:.85rem;white-space:nowrap;align-self:flex-start}
+.alert{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:8px 10px;margin-bottom:6px;font-size:.9rem}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:1px solid var(--bd);background:var(--ac2);color:var(--ac);border-radius:10px;padding:8px 12px;font-weight:600;font-size:.9rem;cursor:pointer}
+.note{margin-top:10px;font-size:.8rem;color:var(--mut)}
+.wide{grid-column:1/-1}
+.nx{font-weight:700;color:var(--ac)}
+a.btn{text-decoration:none;display:inline-block}
+select{font:inherit;font-weight:600;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 10px;margin-left:8px;max-width:100%}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="top">
+<div><h1>Samarqand Hub</h1><p class="sub" data-i="sub"></p></div>
+<div class="langs" id="langs"></div>
+</div>
+<div class="c wide" style="margin-bottom:12px"><label for="dist"><b data-i="dist"></b></label><select id="dist"></select><span class="tag" id="clk" style="margin-left:8px"></span></div>
+<div class="grid">
+<div class="c"><h2 data-i="weather"></h2><div class="big" id="wt"></div><div id="w1" data-i="w1"></div><p class="note" id="wn" data-i="smp"></p></div>
+<div class="c"><h2 data-i="fx"></h2>
+<div class="row"><span>USD</span><b>12 100</b></div>
+<div class="row"><span>EUR</span><b>13 900</b></div>
+<div class="row"><span>RUB</span><b>155</b></div>
+<p class="note" data-i="fxn"></p></div>
+<div class="c"><h2 data-i="prayer"></h2>
+<div class="row"><span data-i="p1"></span><b id="t1"></b></div>
+<div class="row"><span data-i="p2"></span><b id="t2"></b></div>
+<div class="row"><span data-i="p3"></span><b id="t3"></b></div>
+<div class="row"><span data-i="p4"></span><b id="t4"></b></div>
+<div class="row"><span data-i="p5"></span><b id="t5"></b></div>
+<p class="note" data-i="pn"></p></div>
+<div class="c wide"><h2 data-i="news"></h2>
+<div class="alert" id="n1" data-i="n1"></div>
+<div class="alert" id="n2" data-i="n2"></div></div>
+<div class="c"><h2 data-i="transport"></h2>
+<div id="rt">
+<div class="row"><span><b>M1</b> · <span data-i="m1"></span></span><span class="tag" data-i="route"></span></div>
+<div class="row"><span><b>M3</b> · <span data-i="m3"></span></span><span class="tag" data-i="route"></span></div>
+</div><p class="note" id="tn" data-i="tn"></p></div>
+<div class="c"><h2 data-i="util"></h2>
+<div class="btns"><a class="btn" href="https://payme.uz" target="_blank" rel="noopener">Payme</a><a class="btn" href="https://click.uz" target="_blank" rel="noopener">Click</a></div>
+<p class="note" data-i="un"></p></div>
+</div>
+<p class="note" data-i="foot"></p>
+</div>
+<script>
+var L={
+uz:{n:"O’zbekcha",wg:"Ochiq osmon|Qisman bulutli|Bulutli|Tuman|Yomg’ir|Qor|Momaqaldiroq",lo:"eng past",lv:"Jonli ma’lumot (Open-Meteo)",smp:"Namunaviy ma’lumot",pn:"Taxminiy hisob (±2–3 daqiqa). Rasmiy jadval — Muftiyat.",dist:"Tuman / shahar:",tn0:"Bu hudud uchun transport ma’lumoti hali qo’shilmagan.",sub:"Shahar uchun kundalik kerakli ma’lumotlar bir joyda",weather:"Ob-havo",w1:"Qisman bulutli · kechqurun {l}°C",fx:"Valyuta kursi (so’m)",fxn:"Namunaviy qiymatlar",prayer:"Namoz vaqtlari",p1:"Bomdod",p2:"Peshin",p3:"Asr",p4:"Shom",p5:"Xufton",news:"Shahar xabarlari",n1:"{d}: ertaga 10:00–16:00 bir necha mahallada suv o’chadi (namuna)",n2:"Registon atrofida yo’l ta’mirlanmoqda (namuna)",transport:"Transport",m1:"Temiryo’l vokzali – Xalqaro aeroport",m3:"Do’stlik mahallasi – Boqiy shahar",route:"yo’nalish",tn:"M1 Abu Rayhon Beruniy, Mirzo Ulug’bek, Bo’stonsaroy va Ibn Sino ko’chalari orqali o’tadi. Boshqa yo’nalishlar keyin qo’shiladi.",util:"Kommunal to’lovlar",u1:"Elektr",u2:"Gaz",u3:"Suv",u4:"Internet",un:"Payme, Click, Uzum orqali to’lashga yo’naltiriladi.",foot:"Ob-havo Open-Meteo’dan olinadi (ulanmasa namuna); valyuta kursi va xabarlar namunaviy; vaqt va namoz vaqtlari hisoblanadi, transport yo’nalishlari ochiq manbadan olingan."},
+tr:{n:"Türkçe",wg:"Açık|Parçalı bulutlu|Bulutlu|Sisli|Yağmurlu|Karlı|Gök gürültülü fırtına",lo:"en düşük",lv:"Canlı veri (Open-Meteo)",smp:"Örnek veri",pn:"Yaklaşık hesaplama (±2–3 dk). Resmî takvim: Müftülük.",dist:"İlçe / şehir:",tn0:"Bu bölge için ulaşım bilgisi henüz eklenmedi.",sub:"Şehir için günlük ihtiyaç duyulan bilgiler tek yerde",weather:"Hava durumu",w1:"Parçalı bulutlu · akşam {l}°C",fx:"Döviz kuru (so’m)",fxn:"Örnek değerler",prayer:"Namaz vakitleri",p1:"Sabah",p2:"Öğle",p3:"İkindi",p4:"Akşam",p5:"Yatsı",news:"Şehir haberleri",n1:"{d}: yarın 10:00–16:00 arası birkaç mahallede su kesintisi olacak (örnek)",n2:"Registan çevresinde yol çalışması var (örnek)",transport:"Ulaşım",m1:"Tren istasyonu – Uluslararası havalimanı",m3:"Dostlik mahallesi – Boqiy Shahar",route:"hat",tn:"M1 hattı Abu Rayhon Beruniy, Mirzo Ulug’bek, Bo’stonsaroy ve Ibn Sino caddelerinden geçer. Diğer hatlar sonra eklenecek.",util:"Fatura ödemeleri",u1:"Elektrik",u2:"Doğalgaz",u3:"Su",u4:"İnternet",un:"Payme, Click, Uzum ile ödemeye yönlendirilir.",foot:"Hava Open-Meteo’dan alınır (bağlantı yoksa örnek); kur ve haberler örnektir; saat ve namaz vakitleri hesaplanır, ulaşım hatları açık kaynaktan alınmıştır."},
+en:{n:"English",wg:"Clear|Partly cloudy|Overcast|Fog|Rain|Snow|Thunderstorm",lo:"low",lv:"Live data (Open-Meteo)",smp:"Sample data",pn:"Approximate calculation (±2–3 min). Official timetable: the Muslim Board.",dist:"District / city:",tn0:"Transport info for this area has not been added yet.",sub:"Everything you need in the city, in one place",weather:"Weather",w1:"Partly cloudy · {l}°C tonight",fx:"Exchange rates (UZS)",fxn:"Sample values",prayer:"Prayer times",p1:"Fajr",p2:"Dhuhr",p3:"Asr",p4:"Maghrib",p5:"Isha",news:"City news",n1:"{d}: water outage in several neighborhoods tomorrow 10:00–16:00 (sample)",n2:"Road works around Registan (sample)",transport:"Transport",m1:"Railway Station – International Airport",m3:"Do’stlik neighborhood – Boqiy Shahar",route:"route",tn:"M1 runs via Abu Rayhon Beruniy, Mirzo Ulug’bek, Bo’stonsaroy and Ibn Sino streets. More routes will be added.",util:"Utility payments",u1:"Electricity",u2:"Gas",u3:"Water",u4:"Internet",un:"Redirects to Payme, Click or Uzum to pay.",foot:"Weather comes from Open-Meteo (sample if offline); rates and news are samples; time and prayer times are calculated; transport routes come from public sources."},
+ru:{n:"Русский",wg:"Ясно|Переменная облачность|Пасмурно|Туман|Дождь|Снег|Гроза",lo:"мин.",lv:"Данные онлайн (Open-Meteo)",smp:"Примерные данные",pn:"Приблизительный расчёт (±2–3 мин). Официальное расписание — у Муфтията.",dist:"Район / город:",tn0:"Данные о транспорте для этого района пока не добавлены.",sub:"Всё нужное в городе — в одном месте",weather:"Погода",w1:"Переменная облачность · вечером {l}°C",fx:"Курс валют (сум)",fxn:"Примерные значения",prayer:"Время намаза",p1:"Фаджр",p2:"Зухр",p3:"Аср",p4:"Магриб",p5:"Иша",news:"Новости города",n1:"{d}: завтра с 10:00 до 16:00 отключат воду в нескольких махаллях (пример)",n2:"Идёт ремонт дороги возле Регистана (пример)",transport:"Транспорт",m1:"Ж/д вокзал – Международный аэропорт",m3:"Махалля Дустлик – Бокий Шахар",route:"маршрут",tn:"М1 идёт по улицам Абу Райхана Беруни, Мирзо Улугбека, Бустансарой и Ибн Сины. Другие маршруты добавим позже.",util:"Коммунальные платежи",u1:"Электричество",u2:"Газ",u3:"Вода",u4:"Интернет",un:"Переход к оплате через Payme, Click или Uzum.",foot:"Погода берётся из Open-Meteo (пример, если нет связи); курсы и новости — примеры; время и намаз рассчитываются, маршруты взяты из открытых источников."},
+ko:{n:"한국어",wg:"맑음|구름 조금|흐림|안개|비|눈|뇌우",lo:"최저",lv:"실시간 데이터 (Open-Meteo)",smp:"예시 데이터",pn:"대략적인 계산값 (±2–3분). 공식 시간표는 이슬람 위원회 기준.",dist:"구·군 / 시:",tn0:"이 지역의 교통 정보는 아직 추가되지 않았습니다.",sub:"도시 생활에 필요한 정보를 한곳에서",weather:"날씨",w1:"구름 조금 · 오늘 밤 {l}°C",fx:"환율 (숨)",fxn:"예시 값",prayer:"기도 시간",p1:"파즈르",p2:"두흐르",p3:"아스르",p4:"마그리브",p5:"이샤",news:"도시 소식",n1:"{d}: 내일 10:00–16:00 일부 마을 단수 예정 (예시)",n2:"레기스탄 주변 도로 공사 중 (예시)",transport:"교통",m1:"기차역 – 국제공항",m3:"두스틀릭 마을 – 보키 샤하르",route:"노선",tn:"M1은 아부 라이한 베루니, 미르조 울루그벡, 부스톤사로이, 이븐 시노 거리를 지납니다. 다른 노선은 추후 추가됩니다.",util:"공과금 납부",u1:"전기",u2:"가스",u3:"수도",u4:"인터넷",un:"Payme, Click, Uzum 결제 페이지로 연결됩니다.",foot:"날씨는 Open-Meteo에서 가져오며(연결 불가 시 예시) 환율과 소식은 예시이며 시간과 기도 시간은 계산된 값, 교통 노선은 공개 자료 기준입니다."}
+};
+var cur="uz";
+var DS={"Samarqand shahri":[8,2,39.65,66.97],"Bulung’ur":[8,1,39.76,67.27],"Jomboy":[8,1,39.70,67.09],"Ishtixon":[9,2,39.97,66.49],"Kattaqo’rg’on":[9,2,39.90,66.26],"Narpay":[9,2,39.93,65.97],"Nurobod":[6,0,39.60,66.20],"Oqdaryo":[8,1,39.80,66.70],"Payariq":[8,2,39.72,66.80],"Pastdarg’om":[8,2,39.67,66.80],"Paxtachi":[8,1,39.84,67.18],"Samarqand tumani":[8,2,39.60,66.90],"Toyloq":[8,2,39.50,67.05],"Urgut":[6,0,39.40,67.25],"Qo’shrabot":[8,1,40.10,66.80]};
+var sel=document.getElementById("dist");
+function $(i){return document.getElementById(i)}
+Object.keys(DS).forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=k;sel.appendChild(o)});
+function render(){var d=sel.value,i=DS[d],t=L[cur],c=d==="Samarqand shahri";
+var w=W[d];
+if(w){$("wt").textContent=w.t+"°C";$("w1").textContent=t.wg.split("|")[wg(w.c)]+" · "+t.lo+" "+w.l+"°C";$("wn").textContent=t.lv}
+else{$("wt").textContent=i[0]+"°C";$("w1").textContent=t.w1.replace("{l}",i[1]);$("wn").textContent=t.smp}
+$("n1").textContent=t.n1.replace("{d}",d);
+$("n2").style.display=c?"":"none";$("rt").style.display=c?"":"none";
+$("tn").textContent=c?t.tn:t.tn0;tick()}
+sel.onchange=function(){render();loadW(sel.value);try{localStorage.setItem("dist",sel.value)}catch(e){}};
+try{var sd=localStorage.getItem("dist");if(sd&&DS[sd])sel.value=sd}catch(e){}
+function setLang(k){
+cur=k;document.documentElement.lang=k;
+document.querySelectorAll("[data-i]").forEach(function(e){var v=L[k][e.getAttribute("data-i")];if(v!==undefined)e.textContent=v});
+document.querySelectorAll(".lg").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.k===k?"true":"false")});
+render();
+try{localStorage.setItem("lang",k)}catch(e){}
+}
+
+var LOC={uz:"uz-UZ",tr:"tr-TR",en:"en-GB",ru:"ru-RU",ko:"ko-KR"};
+function fmt(h){var m=Math.round(((h%24)+24)%24*60),a=Math.floor(m/60)%24,b=m%60;return(a<10?"0":"")+a+":"+(b<10?"0":"")+b}
+function times(y,mo,d,lat,lon){
+var r=Math.PI/180,D=Date.UTC(y,mo-1,d,12)/864e5+2440587.5-2451545;
+var g=(357.529+0.98560028*D)%360,q=(280.459+0.98564736*D)%360;
+var L=(q+1.915*Math.sin(g*r)+0.02*Math.sin(2*g*r))%360,e=23.439-3.6e-7*D;
+var RA=((Math.atan2(Math.cos(e*r)*Math.sin(L*r),Math.cos(L*r))/r/15)+24)%24;
+var eq=q/15-RA;while(eq>12)eq-=24;while(eq<-12)eq+=24;
+var dc=Math.asin(Math.sin(e*r)*Math.sin(L*r))/r,noon=17-lon/15-eq;
+function ha(a){var c=(-Math.sin(a*r)-Math.sin(dc*r)*Math.sin(lat*r))/(Math.cos(dc*r)*Math.cos(lat*r));return Math.acos(Math.max(-1,Math.min(1,c)))/r/15}
+var A=Math.atan(1/(2+Math.tan(Math.abs(lat-dc)*r)))/r;
+return[noon-ha(16),noon+0.03,noon+ha(-A),noon+ha(0.833),noon+ha(15)]}
+function tick(){
+var n=new Date(),o={};
+new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Samarkand",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(n).forEach(function(p){o[p.type]=+p.value});
+var nowH=(o.hour%24)+o.minute/60,i=DS[sel.value],t=times(o.year,o.month,o.day,i[2],i[3]),nx=-1;
+for(var k=0;k<5;k++){$("t"+(k+1)).textContent=fmt(t[k]);$("t"+(k+1)).parentNode.classList.remove("nx");if(nx<0&&t[k]>nowH)nx=k}
+$("t"+((nx<0?0:nx)+1)).parentNode.classList.add("nx");
+try{$("clk").textContent=new Intl.DateTimeFormat(LOC[cur],{timeZone:"Asia/Samarkand",weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}).format(n)}catch(x){}}
+setInterval(tick,30000);
+var W={};
+function wg(c){return c===0?0:c<=2?1:c===3?2:c<=48?3:c<=67?4:c<=77?5:c<=82?4:c<=86?5:6}
+function loadW(d){var i=DS[d];
+try{fetch("https://api.open-meteo.com/v1/forecast?latitude="+i[2]+"&longitude="+i[3]+"&current=temperature_2m,weather_code&daily=temperature_2m_min&timezone=Asia%2FSamarkand&forecast_days=1")
+.then(function(r){return r.json()}).then(function(j){
+W[d]={t:Math.round(j.current.temperature_2m),c:j.current.weather_code,l:Math.round(j.daily.temperature_2m_min[0])};
+if(sel.value===d)render()}).catch(function(){})}catch(e){}}
+var box=document.getElementById("langs");
+Object.keys(L).forEach(function(k){var b=document.createElement("button");b.className="lg";b.dataset.k=k;b.textContent=L[k].n;b.onclick=function(){setLang(k)};box.appendChild(b)});
+var s=null;try{s=localStorage.getItem("lang")}catch(e){}
+if(!s||!L[s]){var n=(navigator.language||"uz").slice(0,2);s=L[n]?n:"uz"}
+setLang(s);
+loadW(sel.value);setInterval(function(){loadW(sel.value)},900000);
+</script>
+</body>
+</html>
